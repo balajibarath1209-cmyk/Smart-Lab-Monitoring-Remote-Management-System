@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #eaf0fa;
+}
+
+.dashboard {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+h1 {
+    text-align: center;
+    color: #174a91;
+}
+
+.subtitle {
+    text-align: center;
+    color: gray;
+}
+
+.info {
+    background: #f0f5ff;
+    padding: 16px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+strong {
+    color: #174a91;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #245fc2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174a91;
+}
+
+#status {
+    text-align: center;
+    color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>Student Dashboard</h1>
+
+<p class="subtitle">
+Smart Computer Lab Management System
+</p>
+
+<div class="info">
+<strong>Student Name:</strong>
+<span id="name">Student Name</span>
+</div>
+
+<div class="info">
+<strong>Register Number:</strong>
+<span id="reg">Register Number</span>
+</div>
+
+<div class="info">
+<strong>Department:</strong>
+<span id="dept">Department</span>
+</div>
+
+<div class="info">
+<strong>Year:</strong>
+<span id="year">Year</span>
+</div>
+
+<div class="info">
+<strong>Computer Number:</strong>
+LAB-01
+</div>
+
+<div class="info">
+<strong>Login Time:</strong>
+<span id="time"></span>
+</div>
+
+<button onclick="logout()">LOGOUT</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+// Get student details
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("name").textContent =
+    params.get("name") || "Demo Student";
+
+document.getElementById("reg").textContent =
+    params.get("reg") || "Not Connected";
+
+document.getElementById("dept").textContent =
+    params.get("dept") || "Not Connected";
+
+document.getElementById("year").textContent =
+    params.get("year") || "Not Connected";
+
+// Login time
+document.getElementById("time").textContent =
+    new Date().toLocaleTimeString();
+
+function logout() {
+    document.getElementById("status").textContent =
+        "Demo Logout Successful!";
+}
+
+</script>
+
+</body>
+</html>
